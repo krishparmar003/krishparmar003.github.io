@@ -1,491 +1,229 @@
 <!DOCTYPE html>
-<!-- saved from url=(0033)https://krishparmar003.github.io/ -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Krish Parmar — building end-to-end ML and GenAI systems, from model training to deployment. Int. MSc student at NIT Surat with research experience at IITs.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krish Parmar — AI / ML Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link href="./Krish Parmar — AI _ ML Engineer_files/css2" rel="stylesheet">
+<meta name="description" content="Krish Parmar builds end-to-end ML and GenAI products, from model training to live demos. Research experience at IITs. NIT Surat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0b0c;
-    --bg-soft:#101012;
-    --panel:#141416;
-    --ink:#f3f2ee;
-    --muted:#a4a199;
-    --faint:#6c6962;
-    --line:rgba(243,242,238,.10);
-    --line-strong:rgba(243,242,238,.18);
-    --accent:#e8503a;
-    --accent-soft:rgba(232,80,58,.13);
-    --tag:rgba(243,242,238,.05);
-    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-    --serif:"Fraunces","Newsreader",Georgia,serif;
-    --body:"Newsreader",Georgia,serif;
-    --maxw:1080px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--body);
-    font-size:18px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  /* subtle film grain / vignette atmosphere */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(120% 80% at 50% -10%,rgba(232,80,58,.05),transparent 55%);
-  }
-  ::selection{background:var(--accent);color:var(--bg)}
-  a{color:inherit}
-  em{font-style:italic}
-
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
-
-  /* ---------- NAV ---------- */
-  header.nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    backdrop-filter:blur(12px);
-    background:rgba(11,11,12,.6);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);margin:0 auto;padding:16px 32px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .brand{
-    font-family:var(--mono);font-size:12px;letter-spacing:.22em;
-    text-decoration:none;color:var(--ink);
-  }
-  .brand .sq{color:var(--accent)}
-  nav.links{display:flex;gap:26px}
-  nav.links a{
-    font-family:var(--mono);font-size:12px;letter-spacing:.08em;
-    text-decoration:none;color:var(--muted);transition:color .2s;
-  }
-  nav.links a:hover{color:var(--ink)}
-  @media(max-width:640px){ nav.links{display:none} }
-
-  /* ---------- HERO ---------- */
-  .hero{padding:190px 0 120px;position:relative;z-index:2}
-  .kicker{
-    font-family:var(--mono);font-size:12px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:34px;
-    display:flex;align-items:center;gap:12px;
-  }
-  .kicker::before{content:"";width:34px;height:1px;background:var(--accent)}
-  .hero h1{
-    font-family:var(--serif);font-weight:300;
-    font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.02em;
-    margin-bottom:34px;max-width:14ch;
-  }
-  .hero h1 em{font-style:italic;color:var(--accent)}
-  .hero p.lede{
-    font-size:clamp(18px,2.3vw,23px);color:var(--muted);
-    max-width:60ch;margin-bottom:44px;
-  }
-  .hero p.lede b{color:var(--ink);font-weight:500}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn{
-    font-family:var(--mono);font-size:13px;letter-spacing:.04em;
-    text-decoration:none;padding:14px 24px;border-radius:3px;
-    transition:transform .2s,background .2s,border-color .2s;
-  }
-  .btn-primary{background:var(--ink);color:var(--bg)}
-  .btn-primary:hover{transform:translateY(-2px)}
-  .btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
-  .scroll-hint{
-    font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--faint);
-    margin-top:90px;display:flex;align-items:center;gap:10px;
-  }
-  .scroll-hint .ln{width:1px;height:30px;background:linear-gradient(var(--faint),transparent);display:inline-block}
-
-  /* ---------- SECTION SCAFFOLD ---------- */
-  section{position:relative;z-index:2;padding:70px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;gap:20px;align-items:baseline;margin-bottom:44px}
-  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em}
-  .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,40px);letter-spacing:-.01em}
-
-  /* ---------- ABOUT ---------- */
-  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:60px}
-  @media(max-width:820px){ .about-grid{grid-template-columns:1fr;gap:40px} }
-  .about-grid p{color:var(--muted);margin-bottom:22px;max-width:60ch}
-  .portrait{
-    float:left;width:170px;height:170px;margin:6px 28px 12px 0;
-    border-radius:14px;overflow:hidden;
-    border:1px solid var(--line);
-    box-shadow:0 8px 28px rgba(0,0,0,.35);
-    position:relative;
-  }
-  .portrait img{width:100%;height:100%;object-fit:cover;display:block;
-    filter:saturate(.95) contrast(1.02);
-    transition:transform .6s ease, filter .6s ease;
-  }
-  .portrait:hover img{transform:scale(1.04);filter:saturate(1) contrast(1.05)}
-  .portrait::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 55%,rgba(11,11,12,.35) 100%);
-    pointer-events:none;
-  }
-  @media(max-width:820px){
-    .portrait{float:none;width:140px;height:140px;margin:0 0 22px 0}
-  }
-  .about-grid p b{color:var(--ink);font-weight:500}
-  .about-grid p.flag{
-    color:var(--ink);padding-left:18px;border-left:2px solid var(--accent);
-  }
-  .glance{
-    border:1px solid var(--line);border-radius:4px;
-    background:linear-gradient(180deg,var(--panel),var(--bg-soft));
-    padding:26px;height:fit-content;
-  }
-  .glance h3{
-    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--faint);margin-bottom:20px;
-  }
-  .glance dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
-  .glance dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);align-self:center}
-  .glance dd{font-size:15px;text-align:right;color:var(--ink)}
-
-  /* ---------- STACK ---------- */
-  .stack{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{
-    font-family:var(--mono);font-size:13px;letter-spacing:.02em;
-    border:1px solid var(--line);border-radius:999px;padding:9px 16px;
-    color:var(--ink);background:var(--tag);transition:border-color .2s,color .2s,transform .2s;
-  }
-  .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-
-  /* ---------- WORK ---------- */
-  .work-list{display:flex;flex-direction:column;gap:22px}
-  .work-card{
-    position:relative;overflow:hidden;
-    background:linear-gradient(180deg,var(--panel),var(--bg-soft));
-    border:1px solid var(--line);border-radius:4px;
-    padding:36px 36px 32px;transition:border-color .3s,transform .3s;
-  }
-  .work-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-  .work-card::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(800px 220px at 92% -20%,var(--accent-soft),transparent 60%);
-    opacity:0;transition:opacity .4s;
-  }
-  .work-card:hover::before{opacity:1}
-  .work-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
-  .work-num{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em}
-  .work-cat{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right}
-  .work-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3.2vw,31px);letter-spacing:-.01em;line-height:1.18;margin-bottom:14px}
-  .work-desc{color:var(--muted);font-size:16px;max-width:68ch;margin-bottom:26px}
-  .work-desc em{color:var(--ink)}
-
-  .stats{display:flex;flex-wrap:wrap;gap:38px;margin-bottom:26px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stat .num{font-family:var(--serif);font-size:31px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
-  .stat .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:9px}
-
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-  .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--ink);background:var(--tag);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-
-  .work-links{display:flex;flex-wrap:wrap;gap:10px}
-  .lnk{
-    font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-decoration:none;color:var(--ink);
-    border:1px solid var(--line);border-radius:3px;padding:10px 16px;
-    transition:border-color .2s,background .2s,transform .2s;
-  }
-  .lnk:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
-  .lnk.live{border-color:rgba(232,80,58,.5)}
-  .lnk .dot{color:var(--accent);margin-right:6px}
-
-  /* ---------- CONTACT ---------- */
-  .contact{padding:100px 0 80px}
-  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5.5vw,60px);letter-spacing:-.02em;line-height:1.05;margin-bottom:26px;max-width:18ch}
-  .contact h2 em{font-style:italic;color:var(--accent)}
-  .contact p{color:var(--muted);max-width:56ch;margin-bottom:38px}
-  .contact-links{display:flex;flex-wrap:wrap;gap:14px}
-
-  footer{border-top:1px solid var(--line);padding:30px 0;position:relative;z-index:2}
-  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  .foot-inner span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--faint)}
-  .foot-inner a{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-decoration:none}
-  .foot-inner a:hover{color:var(--accent)}
-
-  /* ---------- reveal animation ---------- */
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+:root{--bg:#f4f1e8;--panel:#fffdf7;--ink:#14161b;--muted:#5a6072;--line:rgba(20,22,27,.12);--accent:#2a45f5;--accent-s:rgba(42,69,245,.09);--glow:rgba(42,69,245,.14);
+--serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+[data-theme=dark]{--bg:#080b12;--panel:#0f1420;--ink:#eaeef6;--muted:#97a0b5;--line:rgba(234,238,246,.11);--accent:#7b90ff;--accent-s:rgba(123,144,255,.12);--glow:rgba(123,144,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font:500 13px var(--mono);letter-spacing:.06em;text-decoration:none;margin-right:auto}
+.brand i{color:var(--accent);font-style:normal}
+.nav a.l{font:13px var(--mono);color:var(--muted);text-decoration:none}.nav a.l:hover{color:var(--ink)}
+@media(max-width:700px){.nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--sans);padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{padding:8px 15px;font-size:13px}
+#theme{width:38px;height:38px;padding:0;justify-content:center;font-size:15px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:92px 28px 72px;align-items:center;position:relative}
+.hero::before{content:"";position:absolute;inset:-40px 0 auto;height:520px;background:radial-gradient(420px 320px at var(--mx,30%) var(--my,30%),var(--glow),transparent 70%);pointer-events:none;transition:background .1s}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:56px;gap:40px}}
+.kicker{display:flex;align-items:center;gap:12px;font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+h1{font:400 clamp(44px,6.6vw,84px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:26px}
+h1 em{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:52ch;margin-bottom:20px}.lede b{color:var(--ink);font-weight:600}
+.now{font:14px var(--mono);color:var(--muted);margin-bottom:32px;min-height:22px}.now b{color:var(--ink);font-weight:500}
+.caret{display:inline-block;width:7px;height:15px;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.35)}
+.panel .ph{font:12px var(--mono);color:var(--muted);margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:13px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.tab:hover{color:var(--ink)}.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pb h3{font:400 27px/1.15 var(--serif);margin-bottom:8px}
+.pb p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.pb ul{list-style:none;margin-bottom:18px}
+.pb li{font:13px var(--mono);padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.pb li span{color:var(--muted)}
+.pb{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.m{padding:30px 24px;border-right:1px solid var(--line)}.m:last-child{border:0}
+.m b{display:block;font:400 clamp(36px,5vw,56px)/1 var(--serif);letter-spacing:-.02em}
+.m span{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.m:nth-child(2){border-right:0}.m:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* sections */
+section{padding:84px 0}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.sh small{font:12px var(--mono);color:var(--accent);letter-spacing:.1em}
+.sh h2{font:400 clamp(32px,4.6vw,52px)/1.05 var(--serif);letter-spacing:-.015em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,opacity .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card.off{display:none}
+.ct{display:flex;justify-content:space-between;font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}.ct b{color:var(--accent);font-weight:500}
+.card h3{font:400 28px/1.15 var(--serif);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px;margin-bottom:16px;flex:1}
+.stat{align-self:flex-start;font:12px var(--mono);background:var(--accent-s);color:var(--accent);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.tg span{font:11.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.lk{display:flex;gap:8px}
+.live{background:var(--accent);border-color:var(--accent);color:#fff}
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row b{font:500 13px var(--mono);color:var(--accent)}
+.row h4{font:600 17px var(--sans)}.row p{color:var(--muted);font-size:15.5px}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:4px}}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font:13px var(--mono);border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:var(--panel);transition:.2s}.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+/* contact */
+.contact{text-align:center;padding:110px 0 90px;border-top:1px solid var(--line)}
+.contact h2{font:400 clamp(38px,6vw,76px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 auto 20px;max-width:16ch}.contact h2 em{color:var(--accent)}
+.contact p{color:var(--muted);max-width:50ch;margin:0 auto 32px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;font:12px var(--mono);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.caret,.pb{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body id="top">
+<body>
+<div id="bar"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">krish.parmar<i> ▪</i></a>
+  <a class="l" href="#work">work</a><a class="l" href="#experience">experience</a><a class="l" href="#stack">stack</a><a class="l" href="#contact">contact</a>
+  <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
+  <a class="btn sm p" href="https://drive.google.com/file/d/1_z1ixU81UutG-pPRFyQ3P6XJTTq5h2ec/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+</div></header>
 
-  <!-- NAV -->
-  <header class="nav">
-    <div class="nav-inner">
-      <a href="https://krishparmar003.github.io/#top" class="brand">KRISH PARMAR<span class="sq"> ▪</span></a>
-      <nav class="links">
-        <a href="https://krishparmar003.github.io/#about">about</a>
-        <a href="https://krishparmar003.github.io/#stack">stack</a>
-        <a href="https://krishparmar003.github.io/#work">work</a>
-        <a href="https://krishparmar003.github.io/#contact">contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <div class="wrap">
-    <section class="hero" style="border-top:none">
-      <div class="kicker">AI / ML Engineer · NIT Surat</div>
-      <h1>I build <em>intelligent</em> systems, end‑to‑end.</h1>
-      <p class="lede">
-        From <b>model training</b> to <b>deployment</b> — I work across ML and GenAI,
-        with research experience at IITs and a string of shipped, working projects.
-        Currently a pre-final year Int. MSc Chemistry student turning self-taught AI into real applications.
-      </p>
-      <div class="cta-row">
-        <a href="https://krishparmar003.github.io/#work" class="btn btn-primary">View work →</a>
-        <a href="https://github.com/krishparmar003" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-        <a href="https://drive.google.com/file/d/1_z1ixU81UutG-pPRFyQ3P6XJTTq5h2ec/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Resume ↗</a>
-      </div>
-      <div class="scroll-hint"><span class="ln"></span>SCROLL</div>
-    </section>
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <div class="kicker"><img class="av" src="images/krish.jpg" alt="" onerror="this.remove()"><span>AI / ML Engineer · NIT Surat · Open to roles</span></div>
+    <h1>I turn messy data into AI that <em>ships.</em></h1>
+    <p class="lede">I'm Krish, a self-taught ML engineer with research time at two IITs. I take a problem from <b>idea</b> to <b>trained model</b> to a <b>live demo</b> you can click.</p>
+    <p class="now">Currently building <b id="type"></b><i class="caret"></i></p>
+    <div class="cta"><a class="btn p" href="#work">See my work →</a><a class="btn" href="mailto:krishparmar003@gmail.com">Email me</a><a class="btn" href="https://github.com/krishparmar003" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
+  <aside class="panel">
+    <div class="ph">// what do you need help with?</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="pb" id="pb"></div>
+  </aside>
+</div>
 
-  <!-- ABOUT -->
-  <div class="wrap">
-    <section id="about" class="reveal in">
-      <div class="sec-head">
-        <span class="sec-num">01</span>
-        <h2 class="sec-title">About</h2>
-      </div>
-      <div class="about-grid">
-        <div>
-          <div class="portrait">
-            <img src="images/krish.jpg" alt="Krish Parmar" />
-          </div>
-          <p>
-            I transitioned into AI/ML over the past two years through self-learning,
-            research internships at IITs, and a steady stream of hands-on projects.
-            I like the full arc of a problem — framing it, training the model, and
-            getting it in front of real users.
-          </p>
-          <p>
-            At <b>IIT</b>, I built an aphasia detection and severity-prediction model
-            from clinical patient–therapist conversation transcripts, trained exclusively
-            on patient speech data. That work sits at the intersection of healthcare,
-            speech, and deep learning — the kind of meaningful, messy problem I want more of.
-          </p>
-          <p class="flag">
-            Recently shipped a modular ML tool to facilitate near-infrared fluorophore
-            design, built under the guidance of my professor — now live and usable in the browser.
-          </p>
-        </div>
-        <aside class="glance">
-          <h3>At a glance</h3>
-          <dl>
-            <dt>role</dt><dd>AI / ML Engineer</dd>
-            <dt>study</dt><dd>Int. MSc Chemistry, NIT Surat</dd>
-            <dt>research</dt><dd>IIT Jammu / Tirupati</dd>
-            <dt>focus</dt><dd>ML · GenAI · Deployment</dd>
-            <dt>based</dt><dd>India</dd>
-          </dl>
-        </aside>
-      </div>
-    </section>
+<div class="metrics wrap rv" id="metrics">
+  <div class="m"><b data-to="10">0</b><span>Projects built</span></div>
+  <div class="m"><b data-to="6">0</b><span>Live demos</span></div>
+  <div class="m"><b data-to="2">0</b><span>IIT research internships</span></div>
+  <div class="m"><b data-to="100" data-s="+">0</b><span>Volunteers led</span></div>
+</div>
+
+<section id="work" class="wrap rv">
+  <div class="sh"><small>01</small><h2>Selected work</h2></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="experience" class="wrap rv">
+  <div class="sh"><small>02</small><h2>Beyond the notebook</h2></div>
+  <div class="xp">
+    <div class="row"><b>IIT Tirupati</b><div><h4>Research intern · Healthcare AI</h4><p>Built an aphasia detection and severity-prediction model from clinical speech transcripts.</p></div></div>
+    <div class="row"><b>IIT Jammu</b><div><h4>Research intern · Security</h4><p>Worked on static malware analysis.</p></div></div>
+    <div class="row"><b>Fintecc</b><div><h4>Frontend developer</h4><p>React MVP for a unified practice-management platform for chartered accountants.</p></div></div>
+    <div class="row"><b>Vert Ventures</b><div><h4>Growth marketing intern</h4><p>Ran digital campaigns and tracked CTR and conversion across Instagram, LinkedIn and Meta Ads.</p></div></div>
+    <div class="row"><b>E-Cell SVNIT</b><div><h4>Head, Public Relations</h4><p>Startup and investor outreach, and speaker sessions. Also convened MINDBEND, the annual techno-managerial fest, leading 100+ volunteers and managing its budget.</p></div></div>
   </div>
+</section>
 
-  <!-- STACK -->
-  <div class="wrap">
-    <section id="stack" class="reveal in">
-      <div class="sec-head">
-        <span class="sec-num">02</span>
-        <h2 class="sec-title">Tech stack</h2>
-      </div>
-      <div class="stack">
-        <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span>
-        <span class="chip">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
-        <span class="chip">LangChain</span><span class="chip">Groq</span><span class="chip">Gemini</span>
-        <span class="chip">ChromaDB</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span>
-        <span class="chip">RDKit</span><span class="chip">LightGBM</span><span class="chip">Streamlit</span>
-        <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span>
-        <span class="chip">Vercel</span><span class="chip">HTML5</span>
-      </div>
-    </section>
+<section id="stack" class="wrap rv">
+  <div class="sh"><small>03</small><h2>Tools I reach for</h2></div>
+  <div class="chips" id="chips"></div>
+</section>
+
+<section id="contact" class="contact rv"><div class="wrap">
+  <h2>Let's build something <em>worth shipping.</em></h2>
+  <p>Open to AI/ML roles, research collaborations and early-stage teams with a real problem. Email is the fastest way to reach me.</p>
+  <div class="cta">
+    <button class="btn p" id="copy">Copy email</button>
+    <a class="btn" href="https://linkedin.com/in/krishparmar003" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/krishparmar003" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="https://twitter.com/krishparmarkpp" target="_blank" rel="noopener">Twitter ↗</a>
   </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Krish Parmar</span><a href="mailto:krishparmar003@gmail.com">krishparmar003@gmail.com</a></div></footer>
 
-  <!-- WORK -->
-  <div class="wrap">
-    <section id="work" class="reveal in">
-      <div class="sec-head">
-        <span class="sec-num">03</span>
-        <h2 class="sec-title">Selected work</h2>
-      </div>
-      <div class="work-list">
+<script>
+const G="https://github.com/krishparmar003/";
+// k: genai | ml | science | vision   (order = your requested order)
+const P=[
+{n:"AI Journalist",k:"genai",c:"GenAI · Agentic",d:"A multilingual research-and-write agent with a built-in editor loop. Plans queries, searches the web, drafts with citations, then critiques and revises.",s:"6 languages · 5 content types",t:["LangGraph","Groq","Tavily","FastAPI"],l:"https://ai-journalist-nu.vercel.app/",r:"AI-Journalist"},
+{n:"NIR Fluorophore Designer",k:"science",c:"Scientific ML",d:"Predicts absorption, emission and quantum yield of near-infrared dyes from a SMILES string, and designs new candidate molecules.",s:"R² 0.92 · absorption",t:["RDKit","LightGBM","GNN","Streamlit"],l:"https://nir-fluorophore-designer.streamlit.app/",r:"NIR-Fluorophore-Designer"},
+{n:"Aphasia Detection & Severity",k:"science",c:"Healthcare AI · Research",d:"End-to-end pipeline that detects aphasia and its severity from clinical speech. CNN, GRU and CNN+GRU compared. Built during an IIT research internship.",s:"93.3% accuracy · GRU",t:["TensorFlow","Librosa","CNN","GRU"],r:"Aphasia-Detection-and-Severity-Prediction-2025"},
+{n:"Homework Helper",k:"genai",c:"GenAI · Multi-agent",d:"Routes a question through clarification, solution, QA review and concise-answer agents before returning a verified, step-by-step response.",s:"4-agent pipeline",t:["Groq","spaCy","Transformers","Streamlit"],l:"https://homeworkassistant.streamlit.app/",r:"Homework-Helper-using-NLP"},
+{n:"Next Word Prediction",k:"ml",c:"Deep Learning · NLP",d:"Predicts the next word with LSTM and GRU models trained and compared side by side, each served through its own Streamlit app.",s:"LSTM vs GRU",t:["TensorFlow","Keras","NLP","Streamlit"],r:"Next-Word-Prediction-using-LSTM-GRU"},
+{n:"Cold Mail Generator",k:"genai",c:"GenAI · RAG",d:"Paste a careers-page URL and get a personalized cold email. Scrapes the role, extracts skills as JSON, matches your portfolio from a vector store.",s:"LLaMA 3.3 70B",t:["LangChain","ChromaDB","Groq","Streamlit"],l:"https://cold-mail-generatorbykrish.streamlit.app/",r:"Cold-Mail-Generator"},
+{n:"IMDB Sentiment Analysis",k:"ml",c:"Deep Learning · NLP",d:"A Simple RNN that labels movie reviews positive or negative, from embeddings and training to a deployed app you can type into.",s:"1.3M parameters",t:["TensorFlow","SimpleRNN","TensorBoard","Streamlit"],l:"https://movie-review-sentiment-analysis-dl-rnn.streamlit.app/",r:"IMDB-Movie-Review-Sentiment-Analysis-using-simple-RNN"},
+{n:"Sign Language Detection",k:"vision",c:"Computer Vision",d:"Real-time ASL recognition for A–Z and 0–9 from a webcam. MediaPipe landmarks feed a Random Forest, overlaid live on the video.",s:"21 landmarks / frame",t:["MediaPipe","OpenCV","Scikit-learn"],r:"Sign-Language-Detection"},
+{n:"Bank Customer Churn",k:"ml",c:"Deep Learning · Tabular",d:"An ANN that predicts which customers will leave, with hyperparameter tuning, TensorBoard tracking and a second model that estimates salary.",s:"2 ANN models",t:["TensorFlow","Scikit-learn","TensorBoard","Streamlit"],l:"https://bank-customer-churn-prediction-using-anns.streamlit.app/",r:"Bank-Customer-Churn-Prediction-using-ANN"},
+{n:"Movie Recommender",k:"ml",c:"Recommender Systems",d:"A content-based recommender built from scratch. TF-IDF vectors on genre and plot, cosine similarity across a 10,000-movie TMDB dataset.",s:"10K movies indexed",t:["TF-IDF","Cosine similarity","Pandas"],r:"Movie-Recommender-System"}
+];
+const H={
+ genai:{b:"A GenAI app",h:"Agents and RAG apps, built end to end.",p:"Planning, retrieval, LLM calls, a usable interface and deployment. Not just a notebook.",w:["AI Journalist","Cold Mail Generator","Homework Helper"]},
+ ml:{b:"A model on your data",h:"Deep learning and classical ML that gets evaluated honestly.",p:"Text, tabular and recommendation problems, from preprocessing to a deployed prediction app.",w:["Bank Customer Churn","IMDB Sentiment Analysis","Next Word Prediction","Movie Recommender"]},
+ science:{b:"Science or health AI",h:"Research-grade ML for messy, specialised data.",p:"Chemistry and clinical speech problems, with model comparisons instead of a single lucky run.",w:["NIR Fluorophore Designer","Aphasia Detection & Severity"]},
+ vision:{b:"Computer vision",h:"Real-time perception from a webcam.",p:"Landmark extraction plus a lightweight classifier that runs live.",w:["Sign Language Detection"]}
+};
+const F=[["all","All"],["genai","GenAI"],["ml","ML / DL"],["science","Science & health"],["vision","Vision"]];
+const $=s=>document.querySelector(s);
 
-        <!-- /01 — NIR Fluorophore Designer -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/01</span><span class="work-cat">Scientific ML · Drug/Dye Design</span></div>
-          <h3>NIR Fluorophore Designer</h3>
-          <p class="work-desc">
-            An ML tool that predicts the optical properties of near-infrared fluorophores — dyes that
-            emit above 600&nbsp;nm, the most useful region for deep-tissue bioimaging — and generates
-            novel candidate molecules. Paste a SMILES string and a solvent to predict absorption,
-            emission, quantum yield, and molar absorptivity; or set an objective and let it design and
-            rank brand-new NIR dyes. An educational reimplementation inspired by the FLAME framework
-            (<em>Nature Communications</em>, 2025), focused on the long-wavelength subset, with a
-            gradient-boosting vs. GNN model comparison.
-          </p>
-          <div class="stats">
-            <div class="stat"><div class="num">0.92</div><div class="lbl">R² · Absorption</div></div>
-            <div class="stat"><div class="num">~14 nm</div><div class="lbl">MAE · Absorption</div></div>
-            <div class="stat"><div class="num">4</div><div class="lbl">Properties predicted</div></div>
-            <div class="stat"><div class="num">4.7K</div><div class="lbl">NIR molecules</div></div>
-          </div>
-          <div class="tags">
-            <span class="tag">RDKit</span><span class="tag">LightGBM</span><span class="tag">Gradient Boosting</span>
-            <span class="tag">GNN / MPNN</span><span class="tag">Cheminformatics</span><span class="tag">Streamlit</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk live" href="https://nir-fluorophore-designer.streamlit.app/" target="_blank" rel="noopener"><span class="dot">●</span>Live demo ↗</a>
-            <a class="lnk" href="https://github.com/krishparmar003/NIR-Fluorophore-Designer" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
+// work grid
+$("#grid").innerHTML=P.map((p,i)=>`<article class="card" data-k="${p.k}"><div class="ct"><b>/${String(i+1).padStart(2,"0")}</b><span>${p.c}</span></div><h3>${p.n}</h3><p>${p.d}</p><span class="stat">${p.s}</span><div class="tg">${p.t.map(t=>`<span>${t}</span>`).join("")}</div><div class="lk">${p.l?`<a class="btn sm live" href="${p.l}" target="_blank" rel="noopener">Live demo ↗</a>`:""}<a class="btn sm" href="${G}${p.r}" target="_blank" rel="noopener">Source ↗</a></div></article>`).join("");
+function filter(k){document.querySelectorAll("#filters .tab").forEach(b=>b.classList.toggle("on",b.dataset.k===k));document.querySelectorAll(".card").forEach(c=>c.classList.toggle("off",k!=="all"&&c.dataset.k!==k))}
+$("#filters").innerHTML=F.map(([k,l])=>`<button class="tab" data-k="${k}">${l}</button>`).join("");
+$("#filters").onclick=e=>{if(e.target.dataset.k)filter(e.target.dataset.k)};
+filter("all");
 
-        <!-- /02 — Aphasia Detection -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/02</span><span class="work-cat">Research · Healthcare AI</span></div>
-          <h3>Aphasia Detection &amp; Severity Prediction</h3>
-          <p class="work-desc">
-            End-to-end ML pipeline that detects aphasia and classifies its severity from clinical
-            speech transcripts. Built on acoustic and linguistic features (MFCCs, pitch, jitter,
-            formants, speech rate) from the AphasiaBank corpus. Three architectures trained and
-            compared — CNN, GRU, and a hybrid CNN+GRU. Developed during a research internship at IIT.
-          </p>
-          <div class="stats">
-            <div class="stat"><div class="num">93.3%</div><div class="lbl">Best accuracy · GRU</div></div>
-            <div class="stat"><div class="num">0.874</div><div class="lbl">Best AUC · CNN+GRU</div></div>
-            <div class="stat"><div class="num">3</div><div class="lbl">Architectures</div></div>
-          </div>
-          <div class="tags">
-            <span class="tag">TensorFlow</span><span class="tag">Librosa</span><span class="tag">Praat-Parselmouth</span>
-            <span class="tag">CNN</span><span class="tag">GRU</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk" href="https://github.com/krishparmar003/Aphasia-Detection-and-Severity-Prediction-2025" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
+// hero panel
+function show(k){const x=H[k];document.querySelectorAll("#tabs .tab").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+$("#pb").innerHTML=`<div class="pb"><h3>${x.h}</h3><p>${x.p}</p><ul>${x.w.map(w=>`<li>${w}<span>↗</span></li>`).join("")}</ul><button class="btn sm p" data-go="${k}">See these projects →</button></div>`}
+$("#tabs").innerHTML=Object.entries(H).map(([k,x])=>`<button class="tab" data-k="${k}">${x.b}</button>`).join("");
+$("#tabs").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
+$("#pb").onclick=e=>{const k=e.target.dataset.go;if(k){filter(k);$("#work").scrollIntoView()}};
+show("genai");
 
-        <!-- /03 — Homework Helper -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/03</span><span class="work-cat">GenAI · Multi-agent NLP</span></div>
-          <h3>Homework Helper</h3>
-          <p class="work-desc">
-            A multi-agent AI app that solves homework questions step by step. It analyzes intent and
-            difficulty with NLP, then routes the query through a pipeline of agents — clarification,
-            solution, QA review, and a concise answer — before returning a clean, verified response.
-          </p>
-          <div class="tags">
-            <span class="tag">Streamlit</span><span class="tag">spaCy / Transformers</span><span class="tag">Groq</span><span class="tag">Agentic pipeline</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk live" href="https://homeworkassistant.streamlit.app/" target="_blank" rel="noopener"><span class="dot">●</span>Live demo ↗</a>
-            <a class="lnk" href="https://github.com/krishparmar003/Homework-Helper-using-NLP" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
+// typewriter
+const W=["GenAI agents that research and write.","deep learning models on real data.","research-grade tools for chemistry and health.","demos you can actually click."];
+let wi=0,ci=0,del=false;const ty=$("#type");
+(function tick(){const w=W[wi];ci+=del?-1:1;ty.textContent=w.slice(0,ci);let d=del?22:48;
+ if(!del&&ci===w.length){del=true;d=1600}else if(del&&ci===0){del=false;wi=(wi+1)%W.length;d=350}setTimeout(tick,d)})();
 
-        <!-- /04 — Cold Mail Generator -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/04</span><span class="work-cat">GenAI · RAG</span></div>
-          <h3>Cold Mail Generator</h3>
-          <p class="work-desc">
-            Paste a company's careers-page URL and get a personalized cold email instantly. It scrapes
-            the listing, extracts role and skills as structured JSON with an LLM, matches your portfolio
-            from a vector store by required skills, and drafts a tailored email.
-          </p>
-          <div class="tags">
-            <span class="tag">LLaMA 3.3 70B</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Groq</span><span class="tag">Streamlit</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk live" href="https://cold-mail-generatorbykrish.streamlit.app/" target="_blank" rel="noopener"><span class="dot">●</span>Live demo ↗</a>
-            <a class="lnk" href="https://github.com/krishparmar003/Cold-Mail-Generator" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+ e.target.querySelectorAll("[data-to]").forEach(n=>{const to=+n.dataset.to,s=n.dataset.s||"";let t0;(function f(t){t0=t0||t;const p=Math.min((t-t0)/1100,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)))+(p===1?s:"");if(p<1)requestAnimationFrame(f)})(performance.now())})}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
-        <!-- /05 — Sign Language Detection -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/05</span><span class="work-cat">Computer Vision</span></div>
-          <h3>Sign Language Detection</h3>
-          <p class="work-desc">
-            Real-time ASL recognizer for A–Z letters and 0–9 digits via webcam. MediaPipe extracts 21
-            hand landmarks per frame, a Random Forest classifier predicts the sign, and the result is
-            overlaid live on the video feed.
-          </p>
-          <div class="tags">
-            <span class="tag">MediaPipe</span><span class="tag">OpenCV</span><span class="tag">Scikit-learn</span><span class="tag">Random Forest</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk" href="https://github.com/krishparmar003/Sign-Language-Detection" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
+// stack chips
+$("#chips").innerHTML=["Python","PyTorch","TensorFlow","Keras","Scikit-learn","LightGBM","Pandas","NumPy","LangChain","LangGraph","Groq","Gemini","ChromaDB","FastAPI","Streamlit","MediaPipe","OpenCV","RDKit","TensorBoard","Plotly","Vercel","HTML / CSS"].map(c=>`<span class="chip">${c}</span>`).join("");
 
-        <!-- /06 — Movie Recommender -->
-        <article class="work-card">
-          <div class="work-top"><span class="work-num">/06</span><span class="work-cat">Recommender Systems</span></div>
-          <h3>Movie Recommender System</h3>
-          <p class="work-desc">
-            A content-based recommender built from scratch — give it a movie and it returns five with a
-            similar vibe. Each title's genre and plot become TF-IDF vectors, and cosine similarity
-            surfaces the closest matches across a 10,000-movie TMDB dataset.
-          </p>
-          <div class="stats">
-            <div class="stat"><div class="num">10K</div><div class="lbl">Movies indexed</div></div>
-          </div>
-          <div class="tags">
-            <span class="tag">Scikit-learn</span><span class="tag">TF-IDF</span><span class="tag">Cosine similarity</span><span class="tag">Pandas</span>
-          </div>
-          <div class="work-links">
-            <a class="lnk" href="https://github.com/krishparmar003/Movie-Recommender-System" target="_blank" rel="noopener">Source ↗</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="wrap">
-    <section id="contact" class="contact reveal" style="border-top:1px solid var(--line)">
-      <h2>Let's build something <em>worth shipping.</em></h2>
-      <p>Open to AI/ML roles, research collaborations, and interesting problems. The fastest way to reach me is below.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:krishparmar003@gmail.com">Email me →</a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/krishparmar003" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/krishparmar003" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://twitter.com/krishparmarkpp" target="_blank" rel="noopener">Twitter ↗</a>
-        <a class="btn btn-ghost" href="https://drive.google.com/file/d/1_z1ixU81UutG-pPRFyQ3P6XJTTq5h2ec/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="foot-inner">
-      <span>© 2026 Krish Parmar — built end-to-end.</span>
-      <a href="mailto:krishparmar003@gmail.com">krishparmar003@gmail.com</a>
-    </div>
-  </footer>
-
-  <script>
-    // gentle scroll-reveal
-    const obs = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
-    },{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  </script>
-
-
-</body></html>
+// scroll bar, hero glow, theme, copy email
+addEventListener("scroll",()=>{$("#bar").style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+$(".hero").addEventListener("pointermove",e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--mx",(e.clientX-r.left)+"px");e.currentTarget.style.setProperty("--my",(e.clientY-r.top)+"px")});
+let th;try{th=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=th||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
+$("#copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("krishparmar003@gmail.com");b.textContent="Copied ✓"}catch(x){location.href="mailto:krishparmar003@gmail.com"}setTimeout(()=>b.textContent="Copy email",1800)};
+</script>
+</body>
+</html>
