@@ -105,7 +105,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <a class="brand" href="#top">krish.parmar<i> ▪</i></a>
   <a class="l" href="#work">work</a><a class="l" href="#experience">experience</a><a class="l" href="#stack">stack</a><a class="l" href="#contact">contact</a>
   <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
-  <a class="btn sm p" href="https://drive.google.com/file/d/1sceq6ouRRWWuojV8AmTzfMWXmjloUrWu/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+  <a class="btn sm p" href="https://drive.google.com/file/d/1_z1ixU81UutG-pPRFyQ3P6XJTTq5h2ec/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
 </div></header>
 
 <main id="top">
@@ -125,8 +125,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div>
 
 <div class="metrics wrap rv" id="metrics">
-  <div class="m"><b data-to="10">0</b><span>Projects built</span></div>
-  <div class="m"><b data-to="6">0</b><span>Live demos</span></div>
+  <div class="m"><b data-to="12">0</b><span>Projects built</span></div>
+  <div class="m"><b data-to="7">0</b><span>Live demos</span></div>
   <div class="m"><b data-to="2">0</b><span>IIT research internships</span></div>
   <div class="m"><b data-to="100" data-s="+">0</b><span>Volunteers led</span></div>
 </div>
@@ -141,7 +141,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sh"><small>02</small><h2>Beyond the notebook</h2></div>
   <div class="xp">
     <div class="row"><b>IIT Tirupati</b><div><h4>Research intern · Healthcare AI</h4><p>Built an aphasia detection and severity-prediction model from clinical speech transcripts.</p></div></div>
-    <div class="row"><b>IIT Jammu</b><div><h4>Research intern · Security</h4><p>Worked on static malware analysis.</p></div></div>
+    <div class="row"><b>IIT Jammu</b><div><h4>Research intern · ML &amp; Security</h4><p>Smart-home activity recognition (ANN vs XGBoost) and static malware analysis.</p></div></div>
     <div class="row"><b>Vert Ventures</b><div><h4>Growth marketing intern</h4><p>Ran digital campaigns and tracked CTR and conversion across Instagram, LinkedIn and Meta Ads.</p></div></div>
     <div class="row"><b>E-Cell SVNIT</b><div><h4>Head, Public Relations</h4><p>Startup and investor outreach, and speaker sessions. Also convened MINDBEND, the annual techno-managerial fest, leading 100+ volunteers and managing its budget.</p></div></div>
   </div>
@@ -169,6 +169,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 const G="https://github.com/krishparmar003/";
 // k: genai | ml | science | vision   (order = your requested order)
 const P=[
+{n:"MindWell",k:"genai",c:"GenAI · Full-stack",d:"A bilingual AI mental-health support chatbot: FastAPI backend calling Groq-hosted LLMs, a React web app, deployed across Render/Railway and Vercel. A supportive companion, not a replacement for professional care.",s:"FastAPI + React + Groq",t:["FastAPI","React","Groq","Vercel"],l:"https://mindwellcompanion.vercel.app/",r:"MindWell"},
+{n:"Smart Home Activity Recognition",k:"ml",c:"Applied ML · Research",d:"Predicts what a person is doing at home from sensor data. ANN vs XGBoost on 3M+ rows, plus Genetic-Algorithm feature selection that cuts 37 features to 22–24. Built during the IIT Jammu internship.",s:"97.38% · XGBoost",t:["TensorFlow","XGBoost","DEAP (GA)","Scikit-learn"],r:"Smart-Home-Activity-Recognition-ANN-vs-XGBoost"},
 {n:"AI Journalist",k:"genai",c:"GenAI · Agentic",d:"A multilingual research-and-write agent with a built-in editor loop. Plans queries, searches the web, drafts with citations, then critiques and revises.",s:"6 languages · 5 content types",t:["LangGraph","Groq","Tavily","FastAPI"],l:"https://ai-journalist-nu.vercel.app/",r:"AI-Journalist"},
 {n:"NIR Fluorophore Designer",k:"science",c:"Scientific ML",d:"Predicts absorption, emission and quantum yield of near-infrared dyes from a SMILES string, and designs new candidate molecules.",s:"R² 0.92 · absorption",t:["RDKit","LightGBM","GNN","Streamlit"],l:"https://nir-fluorophore-designer.streamlit.app/",r:"NIR-Fluorophore-Designer"},
 {n:"Aphasia Detection & Severity",k:"science",c:"Healthcare AI · Research",d:"End-to-end pipeline that detects aphasia and its severity from clinical speech. CNN, GRU and CNN+GRU compared. Built during an IIT research internship.",s:"93.3% accuracy · GRU",t:["TensorFlow","Librosa","CNN","GRU"],r:"Aphasia-Detection-and-Severity-Prediction-2025"},
@@ -181,8 +183,8 @@ const P=[
 {n:"Movie Recommender",k:"ml",c:"Recommender Systems",d:"A content-based recommender built from scratch. TF-IDF vectors on genre and plot, cosine similarity across a 10,000-movie TMDB dataset.",s:"10K movies indexed",t:["TF-IDF","Cosine similarity","Pandas"],r:"Movie-Recommender-System"}
 ];
 const H={
- genai:{b:"A GenAI app",h:"Agents and RAG apps, built end to end.",p:"Planning, retrieval, LLM calls, a usable interface and deployment. Not just a notebook.",w:["AI Journalist","Cold Mail Generator","Homework Helper"]},
- ml:{b:"A model on your data",h:"Deep learning and classical ML that gets evaluated honestly.",p:"Text, tabular and recommendation problems, from preprocessing to a deployed prediction app.",w:["Bank Customer Churn","IMDB Sentiment Analysis","Next Word Prediction","Movie Recommender"]},
+ genai:{b:"A GenAI app",h:"Agents and RAG apps, built end to end.",p:"Planning, retrieval, LLM calls, a usable interface and deployment. Not just a notebook.",w:["AI Journalist","Cold Mail Generator","Homework Helper","MindWell"]},
+ ml:{b:"A model on your data",h:"Deep learning and classical ML that gets evaluated honestly.",p:"Text, tabular and recommendation problems, from preprocessing to a deployed prediction app.",w:["Bank Customer Churn","IMDB Sentiment Analysis","Smart Home Activity Recognition","Next Word Prediction"]},
  science:{b:"Science or health AI",h:"Research-grade ML for messy, specialised data.",p:"Chemistry and clinical speech problems, with model comparisons instead of a single lucky run.",w:["NIR Fluorophore Designer","Aphasia Detection & Severity"]},
  vision:{b:"Computer vision",h:"Real-time perception from a webcam.",p:"Landmark extraction plus a lightweight classifier that runs live.",w:["Sign Language Detection"]}
 };
